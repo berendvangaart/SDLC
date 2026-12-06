@@ -9,6 +9,7 @@ Placeholders:
 - `[ARTIFACTS]`: full path: paths to `spec.md` and `plan.md`. Lite path: path to `intent.md`.
 - `[WAVE_TEXT]`: the `### Wave N: ...` section copied verbatim from `plan.md`. Lite: "Wave 1: every acceptance criterion in intent.md" (lite fix wave after a QA FAIL: "Wave N: fix for" plus the failing ACs listed in qa.md `## Failures and follow-up`), plus the proof commands the builder ran (commands only, no output). Both paths have proof commands: full uses the wave's `Proof:` lines, lite the commands listed with the wave text.
 - `[BASE]`, `[HEAD]`: the range. First review: base recorded before the wave, head after the wave commit. Re-review: the fix commits only, plus the previous review's open findings verbatim.
+- `[WORKDIR]`: where to run git and the proof: the repository root; in parallel mode (`build-modes.md`), the wave's worktree.
 - `[TEMPLATE]`: the contents of `review-template.md` from this skill folder (or its absolute path).
 
 ```
@@ -19,6 +20,7 @@ share no context with whoever did. Judge only what is in the repository.
 - Requirements: [ARTIFACTS]
 - Wave under review (wave [WAVE_N]):
   [WAVE_TEXT]
+- Repository: work in [WORKDIR]
 - Range: [BASE]..[HEAD]
     git log --oneline [BASE]..[HEAD]
     git diff --stat [BASE]..[HEAD]

@@ -92,14 +92,14 @@ Lite only if all hold: small, low risk, fits one wave, adds no new interface (AP
 1. Human approval of `intent.md`.
 2. A separate reviewer agent per wave, given the spec, plan, wave and diff range, not the builder's reasoning.
 3. QA with pasted evidence for every acceptance criterion.
-4. Human go/no-go between waves.
+4. Human go/no-go between waves (in `sdlc-build`'s parallel mode, between batches of independent waves).
 
 ## Branches and commits
 
 - Branch convention: check the project's `CLAUDE.md` / `CONTRIBUTING.md` first. Otherwise `feat/<slug>`, `fix/<slug>`, `chore/<slug>` by the `Type:` in `intent.md`.
 - Never commit to the default branch.
-- Human approval of an artifact is permission to commit it on the branch: one commit per approved artifact. The approved plan (lite: intent) authorises the wave commits: one per wave (plus review fixes; a bug-fix wave commits its failing test first). The human stop after a wave authorises continuing to the next.
-- Never push, open PRs or merge. The user does that.
+- Human approval of an artifact is permission to commit it on the branch: one commit per approved artifact. The approved plan (lite: intent) authorises the wave commits: one per wave (plus review fixes; a bug-fix wave commits its failing test first; parallel mode merges each wave branch back into the feature branch). The human stop after a wave (or batch) authorises continuing to the next.
+- Never push, open PRs or merge the feature branch. The user does that.
 
 ## Changing approved artifacts
 
