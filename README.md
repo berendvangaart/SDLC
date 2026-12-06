@@ -7,28 +7,7 @@ Anthropic's *The AI-Native SDLC Playbook*.
 
 ## The flow
 
-```mermaid
-flowchart LR
-    A([Idea]) --> I[sdlc-intent<br/>intent.md]
-    I --> G1{You<br/>approve}
-    G1 -- full --> S[sdlc-spec<br/>spec.md]
-    S --> G2{You<br/>approve}
-    G2 --> P[sdlc-plan<br/>plan.md]
-    P --> G3{You<br/>approve}
-    G3 --> B
-    G1 -- lite --> B
-
-    subgraph wave [Every wave]
-        direction LR
-        B[sdlc-build<br/>tests, then code] --> R[Reviewer agent<br/>reviews/wave-N.md]
-        R --> G4{You:<br/>next wave?}
-    end
-    G4 -- more --> B
-    G4 -- done --> Q[sdlc-qa<br/>QA agent checks<br/>every AC]
-    Q -- fail --> B
-    Q -- pass --> D[sdlc-docs<br/>feature docs]
-    D --> E([You push<br/>and merge])
-```
+![The sdlc flow: idea, intent, spec, plan, build and review per wave, QA, docs, with your approval between steps](docs/flow.svg)
 
 - **Full path** for features: intent → spec → plan → waves → QA → docs.
 - **Lite path** for small, low-risk changes: intent with acceptance criteria →
@@ -98,7 +77,7 @@ start with `/sdlc` or disable it via `/plugin`.
 
 - `skills/`: the nine skills with their templates and agent prompts.
 - `tests/check-skills.sh`: checks each skill's structure; run it after edits.
-- `docs/`: the design and plan this set was built from.
+- `docs/`: the flow diagram, and the design and plan this set was built from.
 
 TDD, debugging and reviewer content adapted from
 [superpowers](https://github.com/obra/superpowers) by Jesse Vincent (MIT).

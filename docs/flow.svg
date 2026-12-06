@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 340" width="1340" height="340" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3a3a3a"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#C97B5F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1340" height="340" rx="14" fill="#F3F1EC"/>
+
+  <!-- wave group -->
+  <rect x="588" y="92" width="274" height="104" rx="10" fill="none" stroke="#B9B4AA" stroke-dasharray="5 5"/>
+  <text x="600" y="190" font-size="11" letter-spacing="1.5" fill="#8A857C">EACH WAVE</text>
+
+  <!-- arrows along the row -->
+  <g stroke="#3a3a3a" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <line x1="130" y1="144" x2="161" y2="144"/>
+    <line x1="275" y1="144" x2="306" y2="144"/>
+    <line x1="420" y1="144" x2="451" y2="144"/>
+    <line x1="565" y1="144" x2="601" y2="144"/>
+    <line x1="715" y1="144" x2="731" y2="144"/>
+    <line x1="845" y1="144" x2="891" y2="144"/>
+    <line x1="1005" y1="144" x2="1036" y2="144"/>
+    <line x1="1150" y1="144" x2="1181" y2="144"/>
+  </g>
+
+  <!-- lite path -->
+  <path d="M220 116 C 220 40, 640 40, 640 112" fill="none" stroke="#C97B5F" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#o)"/>
+  <text x="430" y="52" font-size="13" fill="#B0634A" text-anchor="middle">lite path: small change, skip spec and plan</text>
+
+  <!-- next wave loop -->
+  <path d="M800 116 C 800 82, 690 82, 690 112" fill="none" stroke="#3a3a3a" stroke-width="1.6" marker-end="url(#a)"/>
+  <circle cx="745" cy="90" r="7" fill="#C97B5F"/>
+  <text x="745" y="74" font-size="13" fill="#3a3a3a" text-anchor="middle">next wave?</text>
+
+  <!-- QA fail loop -->
+  <path d="M950 172 C 950 262, 700 262, 700 176" fill="none" stroke="#C97B5F" stroke-width="1.8" marker-end="url(#o)"/>
+  <text x="825" y="252" font-size="13" fill="#B0634A" text-anchor="middle">QA fails: fix wave, then QA again</text>
+
+  <!-- boxes -->
+  <g font-size="15" font-weight="600" text-anchor="middle">
+    <rect x="40" y="116" width="90" height="56" rx="8" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+    <text x="85" y="149" fill="#1a1a1a">Idea</text>
+
+    <rect x="165" y="116" width="110" height="56" rx="8" fill="#161616"/>
+    <text x="220" y="140" fill="#fff">Intent</text>
+    <rect x="310" y="116" width="110" height="56" rx="8" fill="#161616"/>
+    <text x="365" y="140" fill="#fff">Spec</text>
+    <rect x="455" y="116" width="110" height="56" rx="8" fill="#161616"/>
+    <text x="510" y="140" fill="#fff">Plan</text>
+    <rect x="605" y="116" width="110" height="56" rx="8" fill="#C97B5F"/>
+    <text x="660" y="140" fill="#fff">Build</text>
+    <rect x="735" y="116" width="110" height="56" rx="8" fill="#161616"/>
+    <text x="790" y="140" fill="#fff">Review</text>
+    <rect x="895" y="116" width="110" height="56" rx="8" fill="#161616"/>
+    <text x="950" y="140" fill="#fff">QA</text>
+    <rect x="1040" y="116" width="110" height="56" rx="8" fill="#161616"/>
+    <text x="1095" y="140" fill="#fff">Docs</text>
+
+    <rect x="1185" y="116" width="120" height="56" rx="8" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+    <text x="1245" y="140" fill="#1a1a1a">You push</text>
+    <text x="1245" y="159" fill="#1a1a1a">and merge</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#CFCAC0">
+    <text x="220" y="159">intent.md</text>
+    <text x="365" y="159">spec.md</text>
+    <text x="510" y="159">plan.md</text>
+    <text x="660" y="159" fill="#FBEDE6">tests, then code</text>
+    <text x="790" y="159">separate agent</text>
+    <text x="950" y="159">separate agent</text>
+    <text x="1095" y="159">feature docs</text>
+  </g>
+
+  <!-- approval gates -->
+  <g fill="#C97B5F">
+    <circle cx="292" cy="144" r="7"/>
+    <circle cx="437" cy="144" r="7"/>
+    <circle cx="582" cy="144" r="7"/>
+    <circle cx="874" cy="144" r="7"/>
+    <circle cx="1022" cy="144" r="7"/>
+  </g>
+
+  <!-- legend -->
+  <circle cx="48" cy="306" r="7" fill="#C97B5F"/>
+  <text x="62" y="311" font-size="13" fill="#3a3a3a">You approve before it moves on</text>
+  <line x1="300" y1="306" x2="340" y2="306" stroke="#C97B5F" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <text x="350" y="311" font-size="13" fill="#3a3a3a">Lite path</text>
+  <text x="460" y="311" font-size="13" fill="#8A857C">Every step writes a file to the repo that the next step reads.</text>
+</svg>
