@@ -22,6 +22,7 @@ for d in "$dir"/*/; do
     fail "$folder: missing frontmatter"; continue
   fi
   name=$(printf '%s\n' "$fm" | sed -n 's/^name:[[:space:]]*//p' | head -n 1)
+  # description must be a single line (parsed with sed)
   desc=$(printf '%s\n' "$fm" | sed -n 's/^description:[[:space:]]*//p' | head -n 1)
   [ "$name" = "$folder" ] || fail "$folder: frontmatter name '$name' != folder name"
   if [ -z "$desc" ]; then
@@ -39,6 +40,7 @@ for d in "$dir"/*/; do
   [ "$lines" -le 200 ] || fail "$folder: SKILL.md has $lines lines (max 200)"
 
   # Sibling references: backticked bare *.md / *.sh filenames must exist in folder
+  set -f  # no globbing while splitting tokens
   for tok in $(grep -o '`[^`]*`' "$f" | tr -d '`' | tr ' ' '\n' | sort -u); do
     case "$tok" in */*|*\<*) continue ;; esac
     case "$tok" in
@@ -48,6 +50,7 @@ for d in "$dir"/*/; do
         [ -f "$d/$tok" ] || fail "$folder: referenced file '$tok' not found in skill folder" ;;
     esac
   done
+  set +f
 
   grep -qF '../' "$f" && fail "$folder: SKILL.md contains '../'"
   grep -qF '/Users/' "$f" && fail "$folder: SKILL.md contains absolute path '/Users/'"

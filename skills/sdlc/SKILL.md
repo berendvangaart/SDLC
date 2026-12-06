@@ -63,11 +63,11 @@ sdlc/<NNN>-<slug>/
 | `spec.md` draft | `sdlc-spec` |
 | `spec.md` approved, no `plan.md` | `sdlc-plan` |
 | `plan.md` draft | `sdlc-plan` |
-| `intent.md` approved, `Path: lite` (no plan) | `sdlc-build` (single wave from the intent's acceptance criteria) |
-| Plan approved, waves remaining (fewer `reviews/wave-N.md` than waves) | `sdlc-build` |
-| All waves reviewed, no `qa.md` or `Verdict: FAIL` | `sdlc-qa` (on FAIL: `sdlc-build` or `sdlc-debug` first) |
-| `qa.md` with `Verdict: PASS`, `Path: full`, no feature doc | `sdlc-docs` |
-| `qa.md` PASS and (`Path: lite` or docs done) | Done. Tell the user. Pushing and merging stay manual. |
+| `intent.md` approved, `Path: lite`, no `reviews/wave-1.md` yet | `sdlc-build` (single wave from the intent's acceptance criteria; no plan needed) |
+| `Path: full`, plan approved, waves remaining (fewer `reviews/wave-N.md` than waves) | `sdlc-build` |
+| All waves reviewed (a lite change is one wave: `reviews/wave-1.md` exists), no `qa.md` or `Verdict: FAIL` | `sdlc-qa` (on FAIL: `sdlc-build` or `sdlc-debug` first) |
+| `qa.md` with `Verdict: PASS`, `Path: full`, no feature doc yet (look in the project's docs location, default `docs/features/<slug>.md`) | `sdlc-docs` |
+| `qa.md` PASS and (docs done, or `Path: lite`, which skips docs unless the human asks) | Done. Tell the user. Pushing and merging stay manual. |
 
 4. Invoke that skill by name and follow it. Tell the user in one line where the change stands.
 
