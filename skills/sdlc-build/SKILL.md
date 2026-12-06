@@ -16,7 +16,7 @@ Routing, full/lite and the never-skipped gates live in the `sdlc` skill. Do not 
 - Full path: `plan.md` has `Status: approved` and fewer `reviews/wave-N.md` files than waves.
 - Lite path: `intent.md` has `Status: approved`, `Path: lite`, and no `reviews/wave-1.md`.
 - Resuming a build that stopped mid-wave or at a human stop.
-- Fix wave after `qa.md` has `Verdict: FAIL` with a known cause. Full: append the next `### Wave N` to `plan.md` (in the fix commit) covering the failed ACs. Lite: wave 2 is the fix wave (`reviews/wave-2.md`). Reviewed and stopped exactly like any other wave.
+- Fix wave after `qa.md` has `Verdict: FAIL` (committed first). It is the next wave number. Full: `sdlc-qa` has appended `### Wave N: Fix <short>` to `plan.md` (`Covers:` the failing ACs, `Proof:` their checks); build it like any wave. Lite: wave 2 (`reviews/wave-2.md`), scoped to the failing ACs in `qa.md` `## Failures and follow-up`. Reviewed and stopped exactly like any other wave.
 
 Not for: an unapproved plan or intent (go back to `sdlc-plan` or `sdlc-intent`), or a QA failure with an unknown cause (use `sdlc-debug` first).
 
