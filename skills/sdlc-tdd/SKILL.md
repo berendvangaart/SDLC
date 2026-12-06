@@ -44,7 +44,7 @@ Repeat per behavior.
 
 1. Reproduce the bug as a failing test and watch it fail for the reason reported.
 2. Commit the failing test first (on the feature branch, never the default branch).
-3. Fix the code. The test may not be edited during the fix. If the test is wrong, stop, say so, and restart from step 1 with a new test.
+3. Fix the code. The test may not be edited during the fix. If you believe the test is wrong, stop and ask the human; with their OK, restart from step 1 with a new test.
 4. Run the whole suite and show the output.
 
 If you do not know the cause yet, use `sdlc-debug` first; it hands the fix back here.
@@ -68,7 +68,7 @@ Never edit, delete, skip or disable (`.skip`, `xit`, `@Ignore`, ...) or weaken a
 | "Keep it as reference, write tests first" | You will adapt it. Delete means delete. |
 | "I need to explore first" | Fine. Throw the exploration away, then start with a test. |
 | "The test is hard to write" | The design is hard to use. Simplify the interface. |
-| "The test is wrong, I'll tweak it to pass" | Stop. Restart with a new failing test and say why. |
+| "The test is wrong, I'll tweak it to pass" | Stop and ask the human. Never tweak a test to make it pass. |
 | "I'll skip/delete this failing test, it's unrelated" | Never. Stop and ask the human. |
 | "I'll relax the assertion / add a suppression" | That lowers the bar. Fix the code or ask. |
 | "Just this once" | That is the rationalization. |
