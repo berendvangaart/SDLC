@@ -46,10 +46,14 @@ Complete each phase before the next.
 
 ### 4. Hand the fix to `sdlc-tdd`
 
-1. Write a failing test that reproduces the bug and watch it fail. Commit it first.
+1. Write a failing test that reproduces the bug and watch it fail. Commit it first, on the feature branch, never the default branch.
 2. The test may not be edited during the fix.
 3. Make one fix that addresses the root cause. No bundled refactors.
 4. Run the whole suite, build and lint. Paste the output. Remove temporary logging.
+
+## Never weaken the bar
+
+Never edit, delete, skip or disable (`.skip`, `xit`, `@Ignore`, ...) or weaken any existing test or assertion, lint rule or suppression (`eslint-disable`, `@ts-ignore`, ...), or coverage threshold to get green. A test you believe is wrong: stop and ask the human.
 
 ## Three failed fixes
 
@@ -65,6 +69,8 @@ Three fixes in a row did not work, or each fix reveals a new problem somewhere e
 | "I don't need a test for this" | An untested fix regresses. Use `sdlc-tdd`. |
 | "It's probably X, let me fix that" | Probably is not verified. |
 | "One more attempt" (after two) | Three failures means question the design. |
+| "I'll skip/delete this failing test, it's unrelated" | Never. Stop and ask the human. |
+| "I'll relax the assertion / add a suppression" | That hides the bug. Fix the root cause or ask. |
 | "The test is flaky" | Flaky means a real race or state leak. Investigate. |
 
 ## Hand-off

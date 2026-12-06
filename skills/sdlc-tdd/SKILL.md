@@ -25,6 +25,8 @@ Exceptions (ask the human first): throwaway prototypes, generated code, pure con
 NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 ```
 
+Exception: behaviour-preserving refactors under existing green tests.
+
 Wrote code before the test? Delete it and start over. Do not keep it as "reference", do not adapt it. Implement fresh from the test.
 
 ## Process
@@ -49,7 +51,11 @@ If you do not know the cause yet, use `sdlc-debug` first; it hands the fix back 
 
 ## Definition of done
 
-"Done" is pasted output, not a claim. Find the project's test, build and lint commands (project `CLAUDE.md`, `package.json`, `Makefile`, CI config), run all of them, and paste the real output into your report. "Should pass" and "looks right" are not evidence. If a command is unknown, ask rather than skip it.
+"Done" is pasted output, not a claim. Find the project's test, build and lint commands (project `CLAUDE.md`, `package.json`, `Makefile`, CI config), run all of them, and paste the real output into your report. "Should pass" and "looks right" are not evidence. If a command is unknown, ask. If the project has no such command (e.g. no lint), say so explicitly instead of skipping silently.
+
+## Never weaken the bar
+
+Never edit, delete, skip or disable (`.skip`, `xit`, `@Ignore`, ...) or weaken any existing test or assertion, lint rule or suppression (`eslint-disable`, `@ts-ignore`, ...), or coverage threshold to get green. A test you believe is wrong: stop and ask the human.
 
 ## Red flags
 
@@ -63,6 +69,8 @@ If you do not know the cause yet, use `sdlc-debug` first; it hands the fix back 
 | "I need to explore first" | Fine. Throw the exploration away, then start with a test. |
 | "The test is hard to write" | The design is hard to use. Simplify the interface. |
 | "The test is wrong, I'll tweak it to pass" | Stop. Restart with a new failing test and say why. |
+| "I'll skip/delete this failing test, it's unrelated" | Never. Stop and ask the human. |
+| "I'll relax the assertion / add a suppression" | That lowers the bar. Fix the code or ask. |
 | "Just this once" | That is the rationalization. |
 
 All of these mean: delete the code, start over with a test.
@@ -74,6 +82,7 @@ All of these mean: delete the code, start over with a test.
 - [ ] Minimal code, nothing beyond the tests
 - [ ] Whole suite, build and lint output pasted
 - [ ] Mocks only where unavoidable
+- [ ] No existing test, assertion, lint rule or threshold weakened, skipped or deleted
 - [ ] Bug fix: failing test committed first and unchanged since
 
 Cannot tick every box? You skipped TDD. Start over.
