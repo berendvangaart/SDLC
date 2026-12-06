@@ -47,7 +47,7 @@ A batch is every wave that is not built yet (no review file on the feature branc
 ### Per batch
 
 1. **Clean tree** on the feature branch (step 4).
-2. **Ignore the worktree folder** (once): if `git check-ignore -q .worktrees/` fails, append `.worktrees/` to `$(git rev-parse --git-common-dir)/info/exclude`. Local only, never committed.
+2. **Ignore the worktree folder** (once): if `.worktrees/` is not already a line in `$(git rev-parse --git-common-dir)/info/exclude` (check with `grep -qxF '.worktrees/'`), append it. Local only, never committed.
 3. **Worktree per wave**, all from the same feature-branch HEAD. First check `git worktree list` and `git branch --list '<branch>-wave-N'`: if either already exists, resume it (Resume below) or stop and ask; never force or delete it. Otherwise:
    `git worktree add <root>/.worktrees/<slug>-wave-N -b <branch>-wave-N`
    The base of wave N is that HEAD (record it; recovery below).
