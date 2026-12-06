@@ -27,7 +27,7 @@ Not for: QA that is missing or FAIL (go to `sdlc-qa`).
 5. **Write the feature doc** from `feature-doc-template.md`: what it does, how to use or configure it, limitations, design decisions with relative links to the `sdlc/<NNN>-<slug>/` intent, spec and plan. Keep it short; link instead of copying.
 6. **Update shared docs only where needed.** README or `CLAUDE.md`, and only if this change added or altered commands, setup steps or conventions. Keep `CLAUDE.md` short: one line per rule or command, no feature descriptions. Nothing changed there: leave both files untouched.
 7. **Show the human** the diff (`git diff` plus the new file). Wait for explicit approval; apply requested edits.
-8. **Commit** only the docs paths, on the feature branch: `docs: <slug> feature docs`. Never push.
+8. **Commit** only the docs paths, on the feature branch: `docs(sdlc): feature docs <slug>`. Never push.
 
 ## Red flags
 

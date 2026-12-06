@@ -29,7 +29,7 @@ report their paths. Run `git status --short` at the end and report it. Do not
 dispatch other agents.
 
 ## Method
-1. `git checkout [BRANCH]` if needed and confirm HEAD is [HEAD]. Read the
+1. Confirm you are on [BRANCH] at [HEAD]; if not, stop and report. Read the
    code relevant to each AC so you know what to exercise.
 2. For every AC, run a real check that exercises that behaviour: the test
    suite (name the tests that cover the AC), the CLI or API called for real,
@@ -58,7 +58,7 @@ Reply in exactly this shape:
 
 | AC | Result | Evidence |
 |---|---|---|
-| AC-1 | PASS|FAIL | <command + pasted output, or screenshot path> |
+| AC-1 | PASS or FAIL | <command + pasted output, or screenshot path> |
 (one row per AC, none skipped)
 
 Failures: per FAIL, expected vs actual, and the reproduction steps.
