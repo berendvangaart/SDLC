@@ -1,6 +1,6 @@
 ---
 name: sdlc
-description: Use when starting, resuming, or asking where you are in an sdlc/ change (a feature, fix or chore tracked as intent.md, spec.md, plan.md, reviews and qa.md under sdlc/<NNN>-<slug>/), or when the user says "sdlc" or wants to build something with the AI-native flow. The sdlc-* skills take precedence over overlapping skills such as superpowers brainstorming/writing-plans and agent-skills spec-driven-development/planning-and-task-breakdown/interview-me while an sdlc/ change is in progress.
+description: Use when starting, resuming, or asking where you are in an sdlc/ change (a feature, fix or chore tracked as intent.md, spec.md, plan.md, reviews and qa.md under sdlc/<NNN>-<slug>/), or when the user says "sdlc" or wants to build something with the AI-native flow. The sdlc-* skills take precedence over overlapping skills such as superpowers brainstorming/writing-plans and agent-skills spec-driven-development/planning-and-task-breakdown/interview-me, and superpowers subagent-driven-development/executing-plans/verification-before-completion/finishing-a-development-branch while an sdlc/ change is in progress.
 ---
 
 # SDLC: entry and router
@@ -21,7 +21,7 @@ Core rules:
 - An `sdlc/` folder exists for the current branch and work resumes.
 - The user asks "where are we?" or "what's next?" on an sdlc change.
 
-**Precedence:** while working on an `sdlc/` change, the `sdlc-*` skills own the intent-to-docs flow. They win over superpowers `brainstorming` and `writing-plans`, and over agent-skills `spec-driven-development`, `planning-and-task-breakdown` and `interview-me`. Do not invoke those for the same stage.
+**Precedence:** while working on an `sdlc/` change, the `sdlc-*` skills own the intent-to-docs flow. They win over superpowers `brainstorming`, `writing-plans`, `subagent-driven-development`, `executing-plans`, `verification-before-completion` and `finishing-a-development-branch`, and over agent-skills `spec-driven-development`, `planning-and-task-breakdown` and `interview-me`. Do not invoke those for the same stage.
 
 ## The flow
 
@@ -65,10 +65,14 @@ sdlc/<NNN>-<slug>/
 | `plan.md` with `Status: draft` | `sdlc-plan` |
 | `intent.md` approved, `Path: lite`, no `reviews/wave-1.md` yet | `sdlc-build` (single wave from the intent's acceptance criteria; no plan needed) |
 | `Path: full`, `plan.md` `Status: approved`, waves remaining (fewer `reviews/wave-N.md` than waves) | `sdlc-build` |
-| All waves reviewed (a lite change is one wave: `reviews/wave-1.md` exists), no `qa.md` or `Verdict: FAIL` | `sdlc-qa`. On FAIL with no review file committed after `qa.md`: fix wave first (`sdlc-build`, or `sdlc-debug` if the cause is unknown) |
+| All waves reviewed (a lite change is one wave: `reviews/wave-1.md` exists), no `qa.md` | `sdlc-qa` |
+| `qa.md` `Verdict: FAIL`, `Path: full`, no fix wave in `plan.md` after the FAIL (check A below is empty) | `sdlc-qa` step 9: add the fix wave as the last wave under `## Waves`, human approves, commit |
+| `qa.md` `Verdict: FAIL`, fix wave planned (full) or lite, no review file after the FAIL (check B below is empty) | `sdlc-build` (fix wave; `sdlc-debug` inside it if the cause is unknown) |
+| `qa.md` `Verdict: FAIL`, fix wave reviewed (check B non-empty) | `sdlc-qa` (re-run all ACs) |
 | `qa.md` with `Verdict: PASS`, `Path: full`, no feature doc yet (look in the project's docs location, default `docs/features/<slug>.md`) | `sdlc-docs` |
 | `qa.md` PASS and (docs done, or `Path: lite`, which skips docs unless the human asks) | Done. Tell the user. Pushing and merging stay manual. |
 
+   FAIL checks, with `<dir>` the change folder and `Q=$(git log -1 --format=%H -- <dir>/qa.md)` (the commit of the current `qa.md`): A = `git log --oneline $Q..HEAD -- <dir>/plan.md`, B = `git log --oneline $Q..HEAD -- <dir>/reviews/`.
 4. Invoke that skill by name and follow it. Tell the user in one line where the change stands.
 
 ## Full or lite
@@ -94,7 +98,7 @@ Lite only if all hold: small, low risk, fits one wave, adds no new interface (AP
 
 - Branch convention: check the project's `CLAUDE.md` / `CONTRIBUTING.md` first. Otherwise `feat/<slug>`, `fix/<slug>`, `chore/<slug>` by the `Type:` in `intent.md`.
 - Never commit to the default branch.
-- Human approval of an artifact or wave is permission to commit it on the branch: one commit per approved artifact, one per wave (plus review fixes; a bug-fix wave commits its failing test first).
+- Human approval of an artifact is permission to commit it on the branch: one commit per approved artifact. The approved plan (lite: intent) authorises the wave commits: one per wave (plus review fixes; a bug-fix wave commits its failing test first). The human stop after a wave authorises continuing to the next.
 - Never push, open PRs or merge. The user does that.
 
 ## Changing approved artifacts

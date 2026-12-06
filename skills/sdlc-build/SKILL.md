@@ -16,9 +16,9 @@ Routing, full/lite and the never-skipped gates live in the `sdlc` skill. Do not 
 - Full path: `plan.md` has `Status: approved` and fewer `reviews/wave-N.md` files than waves.
 - Lite path: `intent.md` has `Status: approved`, `Path: lite`, and no `reviews/wave-1.md`.
 - Resuming a build that stopped mid-wave or at a human stop.
-- Fix wave after `qa.md` has `Verdict: FAIL` (committed first). It is the next wave number. Full: `sdlc-qa` has appended `### Wave N: Fix <short>` to `plan.md` (`Covers:` the failing ACs, `Proof:` their checks); build it like any wave. Lite: the next wave number (wave 2 after the first FAIL, `reviews/wave-2.md`), scoped to the failing ACs in `qa.md` `## Failures and follow-up`. Reviewed and stopped exactly like any other wave.
+- Fix wave after `qa.md` has `Verdict: FAIL` (committed first). It is the next wave number. Full: `sdlc-qa` has appended `### Wave N: Fix <short>` to `plan.md` (`Covers:` the failing ACs, `Proof:` their checks); build it like any wave. If the fix wave is not in `plan.md` yet, go back to `sdlc-qa` step 9. Lite: the next wave number (wave 2 after the first FAIL, `reviews/wave-2.md`), scoped to the failing ACs in `qa.md` `## Failures and follow-up`. Reviewed and stopped exactly like any other wave.
 
-Not for: an unapproved plan or intent (go back to `sdlc-plan` or `sdlc-intent`), or a QA failure with an unknown cause (use `sdlc-debug` first).
+Not for: an unapproved plan or intent (go back to `sdlc-plan` or `sdlc-intent`). A QA failure with an unknown cause still comes here: use `sdlc-debug` inside the fix wave.
 
 ## Process
 
@@ -26,12 +26,12 @@ Not for: an unapproved plan or intent (go back to `sdlc-plan` or `sdlc-intent`),
 
 1. **Find the change.** `git branch --show-current`; never the default branch. Pick the `sdlc/<NNN>-<slug>/` folder whose `intent.md` names this branch.
 2. **Entry check.** Full: `plan.md` must be `Status: approved`. Lite: `intent.md` must be `Status: approved` with `Path: lite` and an `## Acceptance criteria` section. Otherwise stop and say why.
-3. **Pick the wave.** Next wave = number of `reviews/wave-N.md` files + 1. Lite has one wave: "Wave 1", covering every `AC-n` in `intent.md`, with proof commands taken from the project's real test/build/lint commands (plus one fix wave per QA FAIL). If commits for this wave exist without a review file, resume at step 10 instead of rebuilding; recover the base as in step 5.
-4. **Clean tree.** `git status --short` must be clean apart from this change. Unrelated changes: stop and ask. Do not stash or commit them.
+3. **Pick the wave.** Next wave = number of `reviews/wave-N.md` files + 1. Lite has one wave: "Wave 1", covering every `AC-n` in `intent.md`, with proof commands taken from the project's real test/build/lint commands (plus one fix wave per QA FAIL). If commits for this wave exist without a review file, resume at step 10 instead of rebuilding; recover the base with the slug-scoped command in step 5.
+4. **Clean tree.** `git status --short --untracked-files=no` must show no tracked changes apart from this change. Unrelated changes: stop and ask. Do not stash or commit them.
 
 ### Per wave
 
-5. **Record the base.** Base = `HEAD` before the wave starts = the parent of the wave's first commit. Note `git rev-parse HEAD` now. To recover it later (resume, new session): `git log --reverse --fixed-strings --grep='): wave N ' --format=%H | head -n 1` gives the first wave commit; base is that SHA followed by `^`. The commit messages in steps 9 and 11 keep this deterministic.
+5. **Record the base.** Base = `HEAD` before the wave starts = the parent of the wave's first commit. Note `git rev-parse HEAD` now. To recover it later (resume, new session): `git log --reverse --fixed-strings --grep='(<slug>): wave N ' --format=%H <default-branch>..HEAD | head -n 1` gives the first wave commit; base is that SHA followed by `^`. Every wave commit message in steps 9 and 11 contains `(<slug>): wave N ` exactly, which keeps this deterministic.
 6. **Implement via `sdlc-tdd`.** Follow the wave's `Order of work:` and touch the files in `Files:`. Every behaviour starts with a failing test. Unexpected failure or behaviour: use `sdlc-debug`, then back to `sdlc-tdd` for the fix.
 7. **Run the feedback loop until green.** Run every `Proof:` command plus the project's full test, build and lint commands. Iterate until each matches its expected output. Keep the real output for the summary; never "should pass".
 8. **Handle deviations.**
@@ -42,13 +42,13 @@ Not for: an unapproved plan or intent (go back to `sdlc-plan` or `sdlc-intent`),
 11. **Fix loop (max 2 re-review rounds).** Fix Important findings via `sdlc-tdd`, run the feedback loop, commit as `fix(<slug>): wave N review`. Re-dispatch a fresh reviewer scoped to the fix commits plus the open findings verbatim. Minor and Nit: fix if cheap, otherwise record why not.
     - **An Important finding you believe is wrong is never dropped.** Keep it open, gather evidence (code, test output), and present it to the human at the stop. Only the human can decline an Important finding. Never send your rebuttal to a reviewer: it leaks builder reasoning.
     - After **2** re-review rounds with an Important finding still open: write and commit `reviews/wave-N.md` (step 12) with `Verdict: CHANGES_REQUESTED` and the open findings, then stop and escalate to the human.
-12. **Write the review file.** Save `sdlc/<NNN>-<slug>/reviews/wave-N.md` from `review-template.md`: `Range:` covers the whole wave (base..last fix), `Verdict:` is the last round's, and `## Findings` is the union of all rounds, each marked `fixed in <sha>`, `open` or `declined by <human>`. `## Resolution` notes rounds, ranges and escalations. Commit it alone: `docs(sdlc): review wave N <slug>`. A human decline at the stop is added to this file in a follow-up `docs(sdlc)` commit.
+12. **Write the review file.** Save `sdlc/<NNN>-<slug>/reviews/wave-N.md` from `review-template.md`: `Range:` covers the whole wave (base..last fix), `Verdict:` is the last round's, and `## Findings` is the union of all rounds, each marked `fixed in <sha>`, `open` or `declined-by-human`. `## Resolution` notes rounds, ranges and escalations. Commit it alone: `docs(sdlc): review wave N <slug>`. When the human accepts the wave with Important findings still open (at the stop or after an escalation), a follow-up `docs(sdlc): review wave N <slug> accepted` commit sets `Verdict: APPROVED`, adds `Accepted-by: human (<date>)` under it, and marks each declined finding `declined-by-human`.
 13. **Recurring findings.** If a finding repeats one from an earlier wave (or the same mistake shows up twice), propose a one-line correction for the project's `CLAUDE.md` to the human. Propose, never edit it silently.
 14. **STOP. Human go/no-go.** Show: wave delivered, ACs covered, proof output (short), verdict, open Minor/Nit, commits. Ask: **"Continue to wave N+1?"** (after the last wave: "Continue to QA?"). Wait for an explicit yes. This stop is never skipped, not even when the verdict is APPROVED and the next wave is obvious.
 
 ### After the last wave
 
-15. Confirm every wave has a `reviews/wave-N.md` with `Verdict: APPROVED` (or an escalation the human accepted). Hand off to `sdlc-qa`.
+15. Confirm every wave has a `reviews/wave-N.md` with `Verdict: APPROVED` (after an accepted escalation it also has `Accepted-by:`). Hand off to `sdlc-qa`.
 
 ## No subagent tool?
 

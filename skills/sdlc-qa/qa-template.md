@@ -26,7 +26,8 @@ Run: <date>, round <n>
 ## Failures and follow-up
 
 <"none", or per failure: AC id, expected vs actual, and the next step (fix wave via sdlc-build,
-sdlc-debug first if the cause is unknown, or a proposed spec change if the AC itself is wrong).>
+with sdlc-debug inside it if the cause is unknown, or a proposed change to the owning artifact
+(spec.md, or intent.md on lite) if the AC itself is wrong).>
 
 ## Extra observations
 

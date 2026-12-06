@@ -7,7 +7,7 @@ Dispatch a fresh subagent (general-purpose, read-only) with the prompt below. Fi
 Placeholders:
 - `[WAVE_N]`: wave number.
 - `[ARTIFACTS]`: full path: paths to `spec.md` and `plan.md`. Lite path: path to `intent.md`.
-- `[WAVE_TEXT]`: the `### Wave N: ...` section copied verbatim from `plan.md`. Lite: "Wave 1: every acceptance criterion in intent.md" (lite fix wave after a QA FAIL: "Wave N: fix for" plus the failing ACs listed in qa.md `## Failures and follow-up`), plus the proof commands the builder ran (commands only, no output).
+- `[WAVE_TEXT]`: the `### Wave N: ...` section copied verbatim from `plan.md`. Lite: "Wave 1: every acceptance criterion in intent.md" (lite fix wave after a QA FAIL: "Wave N: fix for" plus the failing ACs listed in qa.md `## Failures and follow-up`), plus the proof commands the builder ran (commands only, no output). Both paths have proof commands: full uses the wave's `Proof:` lines, lite the commands listed with the wave text.
 - `[BASE]`, `[HEAD]`: the range. First review: base recorded before the wave, head after the wave commit. Re-review: the fix commits only, plus the previous review's open findings verbatim.
 - `[TEMPLATE]`: the contents of `review-template.md` from this skill folder (or its absolute path).
 
@@ -36,7 +36,8 @@ yourself if the diff is large.
    it names, and nothing beyond the wave. Any departure from plan.md is
    recorded in plan.md in the same range. (Lite: compliance with intent.md.)
 2. Acceptance criteria: every AC the wave lists under Covers has a test that
-   exercises it. Name ACs with no or only superficial coverage.
+   exercises it. Name ACs with no or only superficial coverage. (Lite: treat
+   every AC in scope as Covered.)
 3. Bugs: logic errors, edge cases, error handling, races, resource leaks,
    broken callers of changed code.
 4. Security: input validation, injection, authn/authz, secrets in code or
@@ -47,7 +48,8 @@ yourself if the diff is large.
    wave's own commits is Important. The builder never edits them; an
    approved change arrives as a separate docs(sdlc) commit with a
    ## Changes entry naming the human approver.
-7. Proof: run the wave's Proof commands. Paste the real output for any that
+7. Proof: run the wave's Proof commands (lite: the commands listed with
+   the wave). Paste the real output for any that
    fail or differ from the expected output.
 
 For behaviour the artifacts are silent on, judge by what a reasonable user
@@ -70,3 +72,5 @@ the reason. Leave ## Resolution empty. Verdict: APPROVED only if there is
 no Important finding, otherwise CHANGES_REQUESTED. Never say "looks good"
 about code you did not read.
 ```
+
+Adapted from superpowers by Jesse Vincent (MIT).

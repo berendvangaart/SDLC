@@ -46,6 +46,8 @@ Complete each phase before the next.
 
 ### 4. Hand the fix to `sdlc-tdd`
 
+Inside an sdlc change: stop after phase 3, write the root cause down, and hand it to `sdlc-build`; phase 4 happens inside the wave under the wave commit names.
+
 1. Write a failing test that reproduces the bug and watch it fail. Commit it first, on the feature branch, never the default branch.
 2. The test may not be edited during the fix.
 3. Make one fix that addresses the root cause. No bundled refactors.
@@ -75,6 +77,6 @@ Three fixes in a row did not work, or each fix reveals a new problem somewhere e
 
 ## Hand-off
 
-Root cause confirmed: continue in `sdlc-tdd` for the failing test and fix. Inside sdlc, return to `sdlc-build` with the pasted output.
+Root cause confirmed: continue in `sdlc-tdd` for the failing test and fix. Inside an sdlc change, stop after phase 3 and return to `sdlc-build` with the written root cause; the test and fix are committed inside the wave.
 
 Adapted from superpowers by Jesse Vincent (MIT).

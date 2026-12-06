@@ -126,7 +126,8 @@ sdlc/001-claim-status/
 ```
 
 `NNN` is the next free zero-padded number under `sdlc/`. A lite change has
-only `intent.md`, `reviews/wave-1.md` and `qa.md`.
+only `intent.md`, `reviews/wave-1.md` and `qa.md` (each QA FAIL adds a fix
+wave: `reviews/wave-2.md`, …).
 
 ## Branches and commits
 
@@ -209,12 +210,14 @@ plugins, which overlap:
 | Plan | superpowers `writing-plans`; agent-skills `planning-and-task-breakdown` |
 | Build | superpowers `subagent-driven-development`, `executing-plans`; agent-skills `incremental-implementation` |
 | TDD | superpowers `test-driven-development`; agent-skills `test-driven-development` |
-| Debug | superpowers `systematic-debugging` |
+| Debug | superpowers `systematic-debugging`; agent-skills `debugging-and-error-recovery` |
 | QA | superpowers `verification-before-completion` |
 | Docs | agent-skills `documentation-and-adrs` |
 
-Every `sdlc-*` description says that it takes precedence over these while
-you work on an `sdlc/` change. That is a hint to Claude, not a guarantee. If
+Every `sdlc-*` description except `sdlc-tdd` and `sdlc-debug` (which also
+trigger outside the flow) says that it takes precedence over these while
+you work on an `sdlc/` change; inside a wave, `sdlc-build` invokes `sdlc-tdd`
+by name. That is a hint to Claude, not a guarantee. If
 an overlapping plugin keeps winning, disable it for the project or for
 yourself:
 
@@ -255,8 +258,9 @@ bash tests/check-skills.sh
 ```
 
 It checks the frontmatter (`name` matches the folder, `description` starts
-with "Use when"), the 200-line limit per `SKILL.md`, and that helper files a
-skill references exist in its folder. It does not test whether a skill
+with "Use when", no keys besides those two), the 200-line limit per
+`SKILL.md`, that helper files a skill references exist in its folder, and
+that no `SKILL.md` contains `../` or an absolute `/Users/` path. It does not test whether a skill
 triggers; try that by hand with a few prompts in a scratch project.
 
 ## Attribution

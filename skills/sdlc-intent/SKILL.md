@@ -35,7 +35,7 @@ Once approved, edits follow the "Changing an approved intent" section below inst
 6. **Check the git state.**
    - Run `git branch --show-current` and `git status --short`.
    - If the tree has uncommitted changes unrelated to this idea, stop and ask the user. Do not stash or commit them.
-   - If on the default branch, run `git switch -c <branch>` now (step 5's name), before writing any file, so a draft never sits on the default branch. If already on a feature branch for this work, keep it.
+   - If on the default branch, run `git switch -c <branch>` now (step 5's name), before writing any file, so a draft never sits on the default branch. If already on a feature branch for this work, keep it. On another change's feature branch: stop and ask.
 7. **Write the file.** Pick `NNN`: the next free zero-padded 3-digit number under `sdlc/` (`001` if none). Copy `intent-template.md` to `sdlc/<NNN>-<slug>/intent.md`, remove the orientation comment, fill every heading, set `Status: draft` and the metadata lines (`Author` is the human originator, e.g. `git config user.name`, never Claude; `Date`, `Type`, `Path`, `Branch`). Put unresolved points under `## Open questions`; do not invent answers.
 8. **Human review.** Show the file (or its path) and ask for corrections. Iterate until the user approves. Silence is not approval.
 9. **Approve and commit.** Set `Status: approved`, then commit only `sdlc/<NNN>-<slug>/intent.md` as `docs(sdlc): intent <slug>`. Approval is permission to commit on the branch. Never push.

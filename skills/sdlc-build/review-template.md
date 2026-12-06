@@ -2,6 +2,7 @@
 
 Range: <base-sha>..<head-sha>
 Verdict: APPROVED|CHANGES_REQUESTED
+Accepted-by: human (<date>)
 
 <!--
 Written by the reviewer subagent, saved by the builder as sdlc/<NNN>-<slug>/reviews/wave-<N>.md.
@@ -12,7 +13,9 @@ Severity:
 - Minor: should fix, does not block. Error handling polish, small test gaps, unclear naming.
 - Nit: optional style. At most 5; drop the rest.
 Each finding: file:line, what is wrong, why it matters, how to fix if not obvious.
-The builder's saved file lists findings from all review rounds, each marked fixed in <sha> / open / declined by <human>.
+The builder's saved file lists findings from all review rounds, each marked fixed in <sha> / open / declined-by-human.
+Accepted-by: only when the human accepted the wave with Important findings open; that follow-up
+docs(sdlc) commit also sets Verdict: APPROVED. Otherwise delete the line.
 Delete this comment when filling in.
 -->
 
