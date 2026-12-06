@@ -8,25 +8,26 @@ Anthropic's *The AI-Native SDLC Playbook*.
 ## The flow
 
 ```mermaid
-flowchart TD
-    A([Idea]) --> I[sdlc-intent<br/>writes intent.md]
-    I --> G1{You approve}
-    G1 -- full --> S[sdlc-spec<br/>writes spec.md]
-    S --> G2{You approve}
-    G2 --> P[sdlc-plan<br/>writes plan.md in waves]
-    P --> G3{You approve}
+flowchart LR
+    A([Idea]) --> I[sdlc-intent<br/>intent.md]
+    I --> G1{You<br/>approve}
+    G1 -- full --> S[sdlc-spec<br/>spec.md]
+    S --> G2{You<br/>approve}
+    G2 --> P[sdlc-plan<br/>plan.md]
+    P --> G3{You<br/>approve}
     G3 --> B
     G1 -- lite --> B
 
     subgraph wave [Every wave]
-        B[sdlc-build<br/>tests first, then code] --> R[Separate reviewer agent<br/>writes reviews/wave-N.md]
-        R --> G4{You: next wave?}
+        direction LR
+        B[sdlc-build<br/>tests, then code] --> R[Reviewer agent<br/>reviews/wave-N.md]
+        R --> G4{You:<br/>next wave?}
     end
-    G4 -- more waves --> B
-    G4 -- done --> Q[sdlc-qa<br/>separate agent checks every<br/>acceptance criterion with evidence]
+    G4 -- more --> B
+    G4 -- done --> Q[sdlc-qa<br/>QA agent checks<br/>every AC]
     Q -- fail --> B
-    Q -- pass --> D[sdlc-docs<br/>feature docs, full path only]
-    D --> E([Branch ready: you push and merge])
+    Q -- pass --> D[sdlc-docs<br/>feature docs]
+    D --> E([You push<br/>and merge])
 ```
 
 - **Full path** for features: intent → spec → plan → waves → QA → docs.
