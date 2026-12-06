@@ -25,7 +25,7 @@ Not for: unreviewed waves (back to `sdlc-build`), or a failure with an unknown c
 ### Entry
 
 1. **Find the change.** `git branch --show-current` (never the default branch), then the `sdlc/<NNN>-<slug>/` folder whose `intent.md` names it.
-2. **Entry check.** Count waves (lite: 1) and confirm each has an APPROVED `reviews/wave-N.md`. Missing: stop and say which.
+2. **Entry check.** Count waves (lite: 1, plus one fix wave per earlier QA FAIL) and confirm each has an APPROVED `reviews/wave-N.md`. Missing: stop and say which.
 3. **Clean tree.** `git status --short` must be clean. Unrelated changes: stop and ask.
 4. **Collect the inputs** (paths and text only, nothing else):
    - ACs: `## Acceptance criteria` of `spec.md` (lite: `intent.md`), verbatim.
@@ -43,7 +43,7 @@ Not for: unreviewed waves (back to `sdlc-build`), or a failure with an unknown c
 ### Outcomes
 
 8. **All PASS.** Show the human `qa.md` (table plus the key evidence). Wait for explicit acceptance. Then commit it alone on the feature branch: `docs(sdlc): qa <slug>`. Never push.
-9. **Any FAIL.** Write `qa.md` with `Verdict: FAIL` and list each failure with the expected and actual result. Do not fix inline. Commit the FAIL `qa.md` alone first, `docs(sdlc): qa <slug> (FAIL)`, so the tree is clean. Then run a **fix wave** through `sdlc-build`, using `sdlc-debug` first when the cause is unknown. The fix wave is the next wave number. Full: append `### Wave N: Fix <short>` to `plan.md` (`Covers:` the failing ACs, `Proof:` their checks), show it to the human, and on approval commit it alone as `docs(sdlc): plan fix wave <slug>` before building. Lite: wave 2 (`reviews/wave-2.md`), scoped to the failing ACs in `## Failures and follow-up`; no `plan.md` needed. It gets its own separate reviewer and human stop like any wave. Then **re-run QA on all ACs**, not only the failed ones, since a fix can break another AC. Overwrite `qa.md` with the new run and commit it again (`docs(sdlc): qa <slug>` on PASS, `(FAIL)` otherwise); the git history keeps the earlier one.
+9. **Any FAIL.** Write `qa.md` with `Verdict: FAIL` and list each failure with the expected and actual result. Do not fix inline. Commit the FAIL `qa.md` alone first, `docs(sdlc): qa <slug> (FAIL)`, so the tree is clean. Then run a **fix wave** through `sdlc-build`, using `sdlc-debug` first when the cause is unknown. The fix wave is the next wave number. Full: append `### Wave N: Fix <short>` to `plan.md` (`Covers:` the failing ACs, `Proof:` their checks), show it to the human, and on approval commit it alone as `docs(sdlc): plan fix wave <slug>` before building. Lite: the next wave number (wave 2 after the first FAIL), scoped to the failing ACs in `## Failures and follow-up`; no `plan.md` needed. It gets its own separate reviewer and human stop like any wave. Then **re-run QA on all ACs**, not only the failed ones, since a fix can break another AC. Overwrite `qa.md` with the new run and commit it again (`docs(sdlc): qa <slug>` on PASS, `(FAIL)` otherwise); the git history keeps the earlier one.
 10. **An AC looks wrong** (untestable, contradicts the intent, impossible as written): stop. Never edit ACs. Propose a spec change to the human (re-approval, logged under `## Changes` by `sdlc-spec`). Resume QA after re-approval.
 
 ## UI changes

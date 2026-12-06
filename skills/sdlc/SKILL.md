@@ -51,8 +51,8 @@ sdlc/<NNN>-<slug>/
 
 ## Process: find where the change stands
 
-1. Run `git branch --show-current`. Never work on the default branch.
-2. List `sdlc/*/`. Pick the folder whose `intent.md` names this branch in `Branch:`. Several candidates or none: ask the user.
+1. Run `git branch --show-current`. Never commit on the default branch. A new idea starting there is fine: `sdlc-intent` creates the branch first.
+2. List `sdlc/*/`. Pick the folder whose `intent.md` names this branch in `Branch:`. None and the user brings a new idea: route to `sdlc-intent`. Several candidates, or none while the user expects to resume: ask the user.
 3. Check which artifacts exist and their `Status:`, then route:
 
 | State of the change folder | Next skill |
@@ -65,7 +65,7 @@ sdlc/<NNN>-<slug>/
 | `plan.md` with `Status: draft` | `sdlc-plan` |
 | `intent.md` approved, `Path: lite`, no `reviews/wave-1.md` yet | `sdlc-build` (single wave from the intent's acceptance criteria; no plan needed) |
 | `Path: full`, `plan.md` `Status: approved`, waves remaining (fewer `reviews/wave-N.md` than waves) | `sdlc-build` |
-| All waves reviewed (a lite change is one wave: `reviews/wave-1.md` exists), no `qa.md` or `Verdict: FAIL` | `sdlc-qa` (on FAIL: `sdlc-build` or `sdlc-debug` first) |
+| All waves reviewed (a lite change is one wave: `reviews/wave-1.md` exists), no `qa.md` or `Verdict: FAIL` | `sdlc-qa`. On FAIL with no review file committed after `qa.md`: fix wave first (`sdlc-build`, or `sdlc-debug` if the cause is unknown) |
 | `qa.md` with `Verdict: PASS`, `Path: full`, no feature doc yet (look in the project's docs location, default `docs/features/<slug>.md`) | `sdlc-docs` |
 | `qa.md` PASS and (docs done, or `Path: lite`, which skips docs unless the human asks) | Done. Tell the user. Pushing and merging stay manual. |
 
@@ -94,7 +94,7 @@ Lite only if all hold: small, low risk, fits one wave, adds no new interface (AP
 
 - Branch convention: check the project's `CLAUDE.md` / `CONTRIBUTING.md` first. Otherwise `feat/<slug>`, `fix/<slug>`, `chore/<slug>` by the `Type:` in `intent.md`.
 - Never commit to the default branch.
-- Human approval of an artifact or wave is permission to commit it on the branch: one commit per approved artifact, one per wave (plus review fixes).
+- Human approval of an artifact or wave is permission to commit it on the branch: one commit per approved artifact, one per wave (plus review fixes; a bug-fix wave commits its failing test first).
 - Never push, open PRs or merge. The user does that.
 
 ## Changing approved artifacts

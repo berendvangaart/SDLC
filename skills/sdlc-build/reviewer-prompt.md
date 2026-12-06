@@ -7,7 +7,7 @@ Dispatch a fresh subagent (general-purpose, read-only) with the prompt below. Fi
 Placeholders:
 - `[WAVE_N]`: wave number.
 - `[ARTIFACTS]`: full path: paths to `spec.md` and `plan.md`. Lite path: path to `intent.md`.
-- `[WAVE_TEXT]`: the `### Wave N: ...` section copied verbatim from `plan.md`. Lite: "Wave 1: every acceptance criterion in intent.md" (lite fix wave after a QA FAIL: "Wave 2: fix for" plus the failing ACs listed in qa.md `## Failures and follow-up`), plus the proof commands the builder ran (commands only, no output).
+- `[WAVE_TEXT]`: the `### Wave N: ...` section copied verbatim from `plan.md`. Lite: "Wave 1: every acceptance criterion in intent.md" (lite fix wave after a QA FAIL: "Wave N: fix for" plus the failing ACs listed in qa.md `## Failures and follow-up`), plus the proof commands the builder ran (commands only, no output).
 - `[BASE]`, `[HEAD]`: the range. First review: base recorded before the wave, head after the wave commit. Re-review: the fix commits only, plus the previous review's open findings verbatim.
 - `[TEMPLATE]`: the contents of `review-template.md` from this skill folder (or its absolute path).
 

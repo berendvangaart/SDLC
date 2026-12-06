@@ -34,7 +34,7 @@ Wrote code before the test? Delete it and start over. Do not keep it as "referen
 Repeat per behavior.
 
 1. **RED: write one test.** One behavior, a name that states it, real code over mocks (see `writing-good-tests.md`).
-2. **Verify RED: run it and watch it fail.** Mandatory. Confirm it fails (not errors), the message is the one you expected, and it fails because the feature is missing, not because of a typo. Passing immediately means you test existing behavior: fix the test.
+2. **Verify RED: run it and watch it fail.** Mandatory. Confirm it fails (not errors), the message is the one you expected, and it fails because the feature is missing, not because of a typo. Passing immediately means you test existing behavior: fix the test, unless it is a deliberate guard for behavior that already holds (e.g. an acceptance criterion already met); then keep it and say so in your report.
 3. **GREEN: write the minimum code that passes.** No extra options, no "while I'm here" improvements, no features the test does not ask for.
 4. **Verify GREEN: run the project's whole suite, not just your test.** Your test passes, every other test passes, output has no new errors or warnings. Test fails: fix the code, never the test. Any failure the run shows, including one you did not cause, goes in your report by name.
 5. **REFACTOR: only when green.** Remove duplication, improve names, extract helpers. Re-run after each step; stay green. Add no behavior.

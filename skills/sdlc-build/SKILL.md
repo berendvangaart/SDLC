@@ -16,7 +16,7 @@ Routing, full/lite and the never-skipped gates live in the `sdlc` skill. Do not 
 - Full path: `plan.md` has `Status: approved` and fewer `reviews/wave-N.md` files than waves.
 - Lite path: `intent.md` has `Status: approved`, `Path: lite`, and no `reviews/wave-1.md`.
 - Resuming a build that stopped mid-wave or at a human stop.
-- Fix wave after `qa.md` has `Verdict: FAIL` (committed first). It is the next wave number. Full: `sdlc-qa` has appended `### Wave N: Fix <short>` to `plan.md` (`Covers:` the failing ACs, `Proof:` their checks); build it like any wave. Lite: wave 2 (`reviews/wave-2.md`), scoped to the failing ACs in `qa.md` `## Failures and follow-up`. Reviewed and stopped exactly like any other wave.
+- Fix wave after `qa.md` has `Verdict: FAIL` (committed first). It is the next wave number. Full: `sdlc-qa` has appended `### Wave N: Fix <short>` to `plan.md` (`Covers:` the failing ACs, `Proof:` their checks); build it like any wave. Lite: the next wave number (wave 2 after the first FAIL, `reviews/wave-2.md`), scoped to the failing ACs in `qa.md` `## Failures and follow-up`. Reviewed and stopped exactly like any other wave.
 
 Not for: an unapproved plan or intent (go back to `sdlc-plan` or `sdlc-intent`), or a QA failure with an unknown cause (use `sdlc-debug` first).
 
@@ -26,7 +26,7 @@ Not for: an unapproved plan or intent (go back to `sdlc-plan` or `sdlc-intent`),
 
 1. **Find the change.** `git branch --show-current`; never the default branch. Pick the `sdlc/<NNN>-<slug>/` folder whose `intent.md` names this branch.
 2. **Entry check.** Full: `plan.md` must be `Status: approved`. Lite: `intent.md` must be `Status: approved` with `Path: lite` and an `## Acceptance criteria` section. Otherwise stop and say why.
-3. **Pick the wave.** Next wave = number of `reviews/wave-N.md` files + 1. Lite has one wave: "Wave 1", covering every `AC-n` in `intent.md`, with proof commands taken from the project's real test/build/lint commands (plus a fix wave 2 after a QA FAIL). If commits for this wave exist without a review file, resume at step 10 instead of rebuilding; recover the base as in step 5.
+3. **Pick the wave.** Next wave = number of `reviews/wave-N.md` files + 1. Lite has one wave: "Wave 1", covering every `AC-n` in `intent.md`, with proof commands taken from the project's real test/build/lint commands (plus one fix wave per QA FAIL). If commits for this wave exist without a review file, resume at step 10 instead of rebuilding; recover the base as in step 5.
 4. **Clean tree.** `git status --short` must be clean apart from this change. Unrelated changes: stop and ask. Do not stash or commit them.
 
 ### Per wave
@@ -37,7 +37,7 @@ Not for: an unapproved plan or intent (go back to `sdlc-plan` or `sdlc-intent`),
 8. **Handle deviations.**
    - Implementation differs from `plan.md` (other files, order, approach): update the wave section in `plan.md` in the **same commit** as the deviating code, with a one-line reason.
    - The spec or intent seems wrong, or an AC cannot be met as written: **stop and propose** the change to the human. Never edit `spec.md`, `intent.md` or any acceptance criterion yourself. Resume only after re-approval (logged in `## Changes` by the owning skill's rules).
-9. **Commit the wave.** One commit on the feature branch: `<type>(<slug>): wave N <deliverable>`, `<type>` from `intent.md`. Stage only this wave's paths. Never push.
+9. **Commit the wave.** One commit on the feature branch: `<type>(<slug>): wave N <deliverable>`, `<type>` from `intent.md`, `<deliverable>` from the wave heading (lite: a few words from the intent title). Bug fix: the failing test from `sdlc-tdd` is committed first as `<type>(<slug>): wave N failing test`, so it falls inside the wave range. Stage only this wave's paths. Never push.
 10. **Dispatch the reviewer.** A fresh subagent using `reviewer-prompt.md`, given only: paths to `spec.md` and `plan.md` (lite: `intent.md`), the wave section text verbatim (lite: the synthetic Wave 1 text defined in `reviewer-prompt.md`), and `<base>..HEAD`. **Never** pass your reasoning, summary, self-assessment or test output. The reviewer is read-only and returns a filled `review-template.md`.
 11. **Fix loop (max 2 re-review rounds).** Fix Important findings via `sdlc-tdd`, run the feedback loop, commit as `fix(<slug>): wave N review`. Re-dispatch a fresh reviewer scoped to the fix commits plus the open findings verbatim. Minor and Nit: fix if cheap, otherwise record why not.
     - **An Important finding you believe is wrong is never dropped.** Keep it open, gather evidence (code, test output), and present it to the human at the stop. Only the human can decline an Important finding. Never send your rebuttal to a reviewer: it leaks builder reasoning.
@@ -56,7 +56,7 @@ The review must still come from a fresh context. Ask the human to run the review
 
 ## Commits
 
-- Feature branch only. Per wave: one wave commit, zero or more `fix` commits, one review commit.
+- Feature branch only. Per wave: one wave commit (a bug fix: failing-test commit first), zero or more `fix` commits, one review commit.
 - `plan.md` deviations ride in the code commit that causes them.
 - Stage explicit paths, never `git add -A`. Never push, open PRs or merge.
 
