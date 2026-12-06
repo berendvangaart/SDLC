@@ -30,7 +30,7 @@ Not for: `Path: lite` (it skips the spec and goes to `sdlc-build`), or changes t
    - `## Open questions`: every question in `intent.md` is marked `answered:` (with basis) or `carried:` (with owner). None may vanish.
 5. **Self-check.** Each AC is testable, none is vague ("fast", "works well"). Each intent outcome maps to at least one AC. No requirement breaks a policy that is not flagged.
 6. **Human review: concerns first.** Walk the human through each flagged concern one at a time and record the decision in the spec (resolve the requirement, or mark it as an accepted risk). Then show the whole spec. Iterate until explicit approval. Silence is not approval.
-7. **Approve and commit.** Set `Status: approved`, then commit only `spec.md` as `docs(sdlc): spec <slug>` on the feature branch. Approval is permission to commit. Never push.
+7. **Approve and commit.** Set `Status: approved`, then commit only `spec.md` as `docs(sdlc): spec <slug>` on the feature branch. First confirm no orientation HTML comment remains in the file. Approval is permission to commit. Never push.
 8. **Hand off** to `sdlc-plan`. Say the folder, branch and next skill in one line.
 
 ## Changing an approved spec

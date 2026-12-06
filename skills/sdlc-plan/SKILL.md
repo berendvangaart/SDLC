@@ -26,11 +26,11 @@ Not for: `Path: lite` (single wave, no plan), or an unapproved spec (go back to 
    - state `Delivers:`, `Covers: AC-x, …`, `Files:` (path, create or modify, what), `Order of work:` (tests first, per `sdlc-tdd`), `Risks:`, and `Proof:`;
    - be small enough for one reviewer pass.
 4. **Write the proof.** `Proof:` is exact commands with expected output, taken from the project's `CLAUDE.md` commands where present. No "run the tests" and no "verify it works".
-5. **Check coverage.** Every `AC-n` in `spec.md` is covered by at least one wave. List any gap and fix the cut.
+5. **Check coverage.** Every `AC-n` in `spec.md` is covered by at least one wave. List any gap and fix the cut. If an AC is missing, untestable or contradictory, or the spec has a gap, stop and go back to `sdlc-spec` (human re-approval, logged in `## Changes`). The planner never edits `spec.md` or ACs and never drops an AC.
 6. **Interrogate the plan.** Fill `## Risks and what could break` (existing behaviour, callers, data, performance; name the riskiest wave and why) and `## Alternatives rejected` (options considered and the reason). Ask yourself, and write down: what breaks if wave 2 is never built? Which step is most likely to be wrong?
 7. **Cold-read test.** Reread as someone who never saw the conversation. Fix every spot that needs unstated context: unnamed files, "as discussed", undefined terms, missing order. Repeat until none remain.
 8. **Human review.** Show the plan, highlight the riskiest wave and the rejected alternatives. Iterate to explicit approval. Silence is not approval.
-9. **Approve and commit.** On explicit approval, set `Status: approved` (it is written as `draft` until then), then commit only `plan.md` as `docs(sdlc): plan <slug>` on the feature branch. Never push.
+9. **Approve and commit.** On explicit approval, set `Status: approved` (it is written as `draft` until then), then commit only `plan.md` as `docs(sdlc): plan <slug>` on the feature branch. First confirm no orientation HTML comment remains in the file. Never push.
 10. **Hand off** to `sdlc-build`, starting at wave 1.
 
 ## After approval
@@ -47,6 +47,7 @@ Not for: `Path: lite` (single wave, no plan), or an unapproved spec (go back to 
 | "Proof: run the tests" | Exact command and expected output. |
 | "AC-4 is obvious, no wave needs to cover it" | Every AC is covered by a wave. |
 | "No risks, it's simple" | Name the riskiest wave anyway. |
+| "This AC is untestable, I'll drop or reword it" | Never edit the spec or ACs while planning. Back to `sdlc-spec`, human re-approves, logged in `## Changes`. |
 | "The builder was in this chat, they know" | Cold-read test: assume no context. |
 | "I'll skip alternatives" | Record what was rejected and why. |
 

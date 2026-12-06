@@ -10,7 +10,7 @@ Flagged concern: portal sessions must hold no new PII (intent) but the status
 text may name the loss type. Contradicts: project CLAUDE.md "no claim details in
 client storage". Proposed resolution: render server-side, no client caching.
 Requirement: the portal shows status, next step and expected date for the
-customer's own claims. AC-1: GET /claims/{id}/status returns 200 with the three
+customer's own claims. E.g. acceptance criterion AC-1: GET /claims/{id}/status returns 200 with the three
 fields for the owner and 403 for any other user.
 Open question: third-party adjusters? carried: out of scope, tracked as follow-up.
 -->

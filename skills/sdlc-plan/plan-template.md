@@ -7,7 +7,7 @@ Status: draft
 Orientation example (claims status self-service). Delete this comment when filling in.
 Each wave leaves the system working and verifiable on its own.
 
-### Wave 1: Status endpoint
+Example wave "Status endpoint" (heading level three, "Wave 1: ..."), with these fields:
 Delivers: GET /claims/{id}/status for the claim owner.
 Covers: AC-1
 Files: src/api/claims.ts (add route), src/api/claims.test.ts (new)
