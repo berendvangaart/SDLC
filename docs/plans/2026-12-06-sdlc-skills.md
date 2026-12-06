@@ -30,7 +30,7 @@ Templates define these headings exactly; later skills parse them by heading.
 
 - **intent.md**: `# Intent: <title>`, metadata lines `Author:`, `Date:`, `Status: draft|approved`, `Type: feat|fix|chore`, `Path: full|lite`, `Branch:`; sections `## Problem`, `## Proposed outcome`, `## Affected users and systems`, `## Constraints`, `## Non-goals`, `## Acceptance criteria` (required for lite, optional for full; `AC-1` …), `## Open questions`, `## Changes`.
 - **spec.md**: `# Spec: <title>`, `Intent:` link, `Status:`; `## Flagged concerns` (first), `## Requirements`, `## Acceptance criteria` (`AC-1` … each testable), `## Design`, `## Open questions` (each marked `answered:` or `carried:`), `## Changes`.
-- **plan.md**: `# Plan: <title>`, `Spec:` link; `## Waves` with `### Wave N: <deliverable>` each containing `Delivers:`, `Covers: AC-x, …`, `Files:`, `Order of work:`, `Risks:`, `Proof:` (exact commands + expected output); then `## Risks and what could break`, `## Alternatives rejected`.
+- **plan.md**: `# Plan: <title>`, `Spec:` link, `Status: draft|approved`; `## Waves` with `### Wave N: <deliverable>` each containing `Delivers:`, `Covers: AC-x, …`, `Files:`, `Order of work:`, `Risks:`, `Proof:` (exact commands + expected output); then `## Risks and what could break`, `## Alternatives rejected`.
 - **reviews/wave-N.md**: `# Review: wave N`, `Range: <base>..<head>`, `Verdict: APPROVED|CHANGES_REQUESTED`, `## Findings` grouped `Important` / `Minor` / `Nit` (max 5 nits), `## Resolution`.
 - **qa.md**: `# QA: <title>`, `Verdict: PASS|FAIL`, table `| AC | Result | Evidence |` (PASS/FAIL, evidence = pasted command output or screenshot path), `## Failures and follow-up`.
 
