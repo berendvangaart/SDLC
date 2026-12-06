@@ -1,6 +1,7 @@
 # Plan: <title>
 
 Spec: <relative link to spec.md>
+Status: draft
 
 <!--
 Orientation example (claims status self-service). Delete this comment when filling in.

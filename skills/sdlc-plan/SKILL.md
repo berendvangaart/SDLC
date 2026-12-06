@@ -19,9 +19,9 @@ Not for: `Path: lite` (single wave, no plan), or an unapproved spec (go back to 
 
 ## Process
 
-1. **Entry check.** Read `intent.md` and `spec.md`. Stop and say why unless `spec.md` is `Status: approved`.
+1. **Entry check.** Read `intent.md` and `spec.md`. Stop and say why unless `spec.md` is `Status: approved`. If `plan.md` exists with `Status: approved`, stop: the plan is done, hand off to `sdlc-build`.
 2. **Explore read-only.** Read the files the design touches, their callers, existing tests and the project `CLAUDE.md`. Find the project's real commands (build, test, lint) and their expected output. Edit nothing, create nothing yet.
-3. **Cut waves.** Copy `plan-template.md` to `sdlc/<NNN>-<slug>/plan.md`, remove the orientation comment, link the spec. Each `### Wave N: <deliverable>` must:
+3. **Cut waves.** Copy `plan-template.md` to `sdlc/<NNN>-<slug>/plan.md`, remove the orientation comment, link the spec, set `Status: draft`. Each `### Wave N: <deliverable>` must:
    - leave the system working and verifiable on its own, with no dependence on a later wave;
    - state `Delivers:`, `Covers: AC-x, …`, `Files:` (path, create or modify, what), `Order of work:` (tests first, per `sdlc-tdd`), `Risks:`, and `Proof:`;
    - be small enough for one reviewer pass.
@@ -30,7 +30,7 @@ Not for: `Path: lite` (single wave, no plan), or an unapproved spec (go back to 
 6. **Interrogate the plan.** Fill `## Risks and what could break` (existing behaviour, callers, data, performance; name the riskiest wave and why) and `## Alternatives rejected` (options considered and the reason). Ask yourself, and write down: what breaks if wave 2 is never built? Which step is most likely to be wrong?
 7. **Cold-read test.** Reread as someone who never saw the conversation. Fix every spot that needs unstated context: unnamed files, "as discussed", undefined terms, missing order. Repeat until none remain.
 8. **Human review.** Show the plan, highlight the riskiest wave and the rejected alternatives. Iterate to explicit approval. Silence is not approval.
-9. **Approve and commit.** On explicit approval, commit only `plan.md` as `docs(sdlc): plan <slug>` on the feature branch. Never push.
+9. **Approve and commit.** On explicit approval, set `Status: approved` (it is written as `draft` until then), then commit only `plan.md` as `docs(sdlc): plan <slug>` on the feature branch. Never push.
 10. **Hand off** to `sdlc-build`, starting at wave 1.
 
 ## After approval
