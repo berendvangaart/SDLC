@@ -23,13 +23,33 @@ Anthropic's *The AI-Native SDLC Playbook*.
 | `sdlc-intent` | Asks one question at a time and writes `intent.md`: problem, outcome, users, constraints, open questions. Creates the branch. |
 | `sdlc-spec` | Writes `spec.md`: requirements and design, concerns flagged first, numbered testable acceptance criteria (`AC-1`, …). |
 | `sdlc-plan` | Writes `plan.md`: waves, each a working deliverable with files, risks, covered ACs and exact proof commands. |
-| `sdlc-build` | Builds one wave with `sdlc-tdd`, has a separate agent review it, then stops for your go-ahead. |
+| `sdlc-build` | Builds one wave with `sdlc-tdd`, has a separate agent review it, then stops for your go-ahead. You pick the build mode (see below). |
 | `sdlc-tdd` | Red, green, refactor. Bug fixes commit a failing test first. Never weakens a test to get green. |
 | `sdlc-debug` | Finds the root cause before any fix. |
 | `sdlc-qa` | A separate agent checks every acceptance criterion with real output or screenshots and writes `qa.md`. |
 | `sdlc-docs` | Documents the verified feature (default `docs/features/<slug>.md`). |
 
 `sdlc-tdd` and `sdlc-debug` also work on their own, outside the flow.
+
+## Build modes
+
+`sdlc-build` proposes a mode from the plan (number and size of waves, each
+wave's `Depends on:`, overlap in `Files:`) and you choose. On the full path the
+choice is recorded in `plan.md` as `Build mode:`.
+
+| Mode | Speed | Use when |
+|---|---|---|
+| Inline | Same as before. The main session builds each wave. | Small plans, lite changes, 1 to 3 waves that depend on each other. E.g. a bug fix, a small endpoint change. |
+| Builder agent per wave | About the same: each agent reads spec, plan and code first. Keeps the main session's context small, so late waves get the same care. | Long plans (about 4 or more waves, or big waves). E.g. a feature touching many modules. |
+| Parallel waves | Faster wall-clock when waves are independent: up to 3 at once, each in its own git worktree, reviewed separately, then merged back. One stop per batch. | The plan has clearly separate parts with no shared files. E.g. a backend endpoint, a separate UI panel and a migration script. |
+
+Caveats:
+
+- Your review time does not shrink: every wave still gets its own review and
+  you still decide at every stop.
+- A merge conflict between parallel waves stops and asks you; it is never
+  resolved by dropping either side.
+- More agents use more tokens.
 
 ## Rules the skills follow
 
@@ -40,9 +60,11 @@ Anthropic's *The AI-Native SDLC Playbook*.
 - "Done" means pasted test, build or QA output.
 - Approved acceptance criteria only change with your re-approval, logged in
   `## Changes`.
+- You decide after every wave (in parallel mode, every batch) whether to go on.
 - Work happens on a branch (the project's convention, else `feat/`, `fix/` or
   `chore/<slug>`). Approval is permission to commit there. Pushing and merging
-  stay with you.
+  the branch stay with you; parallel mode only merges its own wave branches
+  into it.
 
 Each change gets its own folder in your project:
 
