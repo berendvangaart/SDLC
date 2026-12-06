@@ -25,7 +25,7 @@ Not for: unreviewed waves (back to `sdlc-build`), A failure with an unknown caus
 ### Entry
 
 1. **Find the change.** `git branch --show-current` (never the default branch), then the `sdlc/<NNN>-<slug>/` folder whose `intent.md` names it.
-2. **Entry check.** Count waves (lite: 1, plus one fix wave per earlier QA FAIL) and confirm each has an APPROVED `reviews/wave-N.md`. Missing: stop and say which.
+2. **Entry check.** Count waves (lite: 1, plus one fix wave per earlier QA FAIL) and confirm each has an APPROVED `reviews/wave-N.md` and no `<branch>-wave-*` branches remain (`git branch --list '<branch>-wave-*'` is empty). Missing, or a wave branch left: stop and say which (a wave branch goes back to `sdlc-build` to resume).
 3. **Clean tree.** `git status --short --untracked-files=no` must show no tracked changes. Unrelated changes: stop and ask.
 4. **Collect the inputs** (paths and text only, nothing else):
    - ACs: `## Acceptance criteria` of `spec.md` (lite: `intent.md`), verbatim.

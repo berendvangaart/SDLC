@@ -41,7 +41,7 @@ choice is recorded in `plan.md` as `Build mode:`.
 |---|---|---|
 | Inline | Same as before. The main session builds each wave. | Small plans, lite changes, 1 to 3 waves that depend on each other. E.g. a bug fix, a small endpoint change. |
 | Builder agent per wave | About the same: each agent reads spec, plan and code first. Keeps the main session's context small, so late waves get the same care. | Long plans (about 4 or more waves, or big waves). E.g. a feature touching many modules. |
-| Parallel waves | Faster wall-clock when waves are independent: up to 3 at once, each in its own git worktree, reviewed separately, then merged back. One stop per batch. | The plan has clearly separate parts with no shared files. E.g. a backend endpoint, a separate UI panel and a migration script. |
+| Parallel waves | Faster wall-clock when waves are independent: up to 3 at once, each in its own git worktree, reviewed separately, then merged back. One stop per batch. | The plan has clearly separate parts with no shared files, and they are a meaningful share of the work (otherwise builder agent). E.g. a backend endpoint, a separate UI panel and a migration script. |
 
 Caveats:
 
@@ -50,6 +50,7 @@ Caveats:
 - A merge conflict between parallel waves stops and asks you; it is never
   resolved by dropping either side.
 - More agents use more tokens.
+- Parallel test runs can clash on shared ports or databases.
 
 ## Rules the skills follow
 

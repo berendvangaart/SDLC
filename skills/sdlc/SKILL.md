@@ -65,7 +65,8 @@ sdlc/<NNN>-<slug>/
 | `plan.md` with `Status: draft` | `sdlc-plan` |
 | `intent.md` approved, `Path: lite`, no `reviews/wave-1.md` yet | `sdlc-build` (single wave from the intent's acceptance criteria; no plan needed) |
 | `Path: full`, `plan.md` `Status: approved`, waves remaining (fewer `reviews/wave-N.md` than waves) | `sdlc-build` |
-| All waves reviewed (a lite change is one wave: `reviews/wave-1.md` exists), no `qa.md` | `sdlc-qa` |
+| Any `<branch>-wave-*` branch exists (parallel build mode, `git branch --list '<branch>-wave-*'`) | `sdlc-build` (resume its parallel waves) |
+| All waves reviewed (a lite change is one wave: `reviews/wave-1.md` exists), no `<branch>-wave-*` branches remain, no `qa.md` | `sdlc-qa` |
 | `qa.md` `Verdict: FAIL`, `Path: full`, no fix wave in `plan.md` after the FAIL (check A below is empty) | `sdlc-qa` step 9: add the fix wave as the last wave under `## Waves`, human approves, commit |
 | `qa.md` `Verdict: FAIL`, fix wave planned (full) or lite, no review file after the FAIL (check B below is empty) | `sdlc-build` (fix wave; `sdlc-debug` inside it if the cause is unknown) |
 | `qa.md` `Verdict: FAIL`, fix wave reviewed (check B non-empty) | `sdlc-qa` (re-run all ACs) |
@@ -114,7 +115,7 @@ Lite only if all hold: small, low risk, fits one wave, adds no new interface (AP
 | "I'll just brainstorm with the other skill" | `sdlc-*` takes precedence on an sdlc change. |
 | "I wrote it, I can review it" | Dispatch a separate reviewer agent. |
 | "Tests pass, no need to paste output" | Evidence is pasted, or it didn't happen. |
-| "Wave 2 is obvious, no need to ask" | Stop after every wave for a human go/no-go. |
+| "Wave 2 is obvious, no need to ask" | Stop after every wave (or batch, in parallel mode) for a human go/no-go. |
 | "AC-3 is too strict, I'll loosen it" | Propose it. The human re-approves and it is logged. |
 | "I'll commit to main this once" | Never. Branch first. |
 

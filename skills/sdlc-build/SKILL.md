@@ -26,7 +26,7 @@ Not for: an unapproved plan or intent (go back to `sdlc-plan` or `sdlc-intent`).
 
 1. **Find the change.** `git branch --show-current`; never the default branch. Pick the `sdlc/<NNN>-<slug>/` folder whose `intent.md` names this branch.
 2. **Entry check.** Full: `plan.md` must be `Status: approved`. Lite: `intent.md` must be `Status: approved` with `Path: lite` and an `## Acceptance criteria` section. Otherwise stop and say why.
-3. **Pick the wave.** Next wave = the lowest wave number without a `reviews/wave-N.md` (built one after another, that is the count + 1). Lite has one wave: "Wave 1", covering every `AC-n` in `intent.md`, with proof commands taken from the project's real test/build/lint commands (plus one fix wave per QA FAIL). If commits for this wave exist without a review file, resume at step 10 instead of rebuilding; recover the base with the slug-scoped command in step 5.
+3. **Pick the wave.** Next wave = the lowest wave number without a `reviews/wave-N.md` (built one after another, that is the count + 1). Lite has one wave: "Wave 1", covering every `AC-n` in `intent.md`, with proof commands taken from the project's real test/build/lint commands (plus one fix wave per QA FAIL). If commits for this wave exist without a review file, resume at step 10 instead of rebuilding; recover the base with the slug-scoped command in step 5. If `plan.md` says `Build mode: parallel` or any `<branch>-wave-*` branch or worktree exists, resume per "Resume" in `build-modes.md` before picking a wave.
 4. **Clean tree.** `git status --short --untracked-files=no` must show no tracked changes apart from this change. Unrelated changes: stop and ask. Do not stash or commit them.
 
 ### Build mode (once per change)
@@ -60,7 +60,7 @@ In builder-agent mode a builder subagent does steps 6 to 9 and you check its rep
 
 ### After the last wave
 
-15. Confirm every wave has a `reviews/wave-N.md` with `Verdict: APPROVED` (after an accepted escalation it also has `Accepted-by:`). Hand off to `sdlc-qa`.
+15. Confirm every wave has a `reviews/wave-N.md` with `Verdict: APPROVED` (after an accepted escalation it also has `Accepted-by:`) and no `<branch>-wave-*` branches remain (`git branch --list '<branch>-wave-*'` is empty; otherwise resume per `build-modes.md`). Hand off to `sdlc-qa`.
 
 ## No subagent tool?
 
@@ -96,4 +96,4 @@ The review must still come from a fresh context. Ask the human to run the review
 
 ## Hand-off
 
-Every wave reviewed and the human said go after the last one: invoke `sdlc-qa`. Say the folder, branch, wave count and final verdicts in one line.
+Every wave reviewed, no `<branch>-wave-*` branches left, and the human said go after the last one: invoke `sdlc-qa`. Say the folder, branch, wave count and final verdicts in one line.

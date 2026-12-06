@@ -6,10 +6,10 @@ Used in the builder-agent and parallel build modes (see `build-modes.md`). Dispa
 
 Placeholders:
 - `[WAVE_N]`, `[SLUG]`, `[TYPE]`: wave number, change slug, `Type:` from `intent.md` (feat, fix, chore).
-- `[ARTIFACTS]`: full path: paths to `spec.md` and `plan.md`. Lite path: path to `intent.md`.
+- `[ARTIFACTS]`: full path: paths to `spec.md` and `plan.md`. Lite path: path to `intent.md`. Parallel mode: the paths inside `[WORKDIR]`, so the builder updates the worktree's `plan.md`.
 - `[WAVE_TEXT]`: the `### Wave N: ...` section copied verbatim from `plan.md` (lite: the synthetic wave text from `reviewer-prompt.md`, plus its proof commands).
 - `[DELIVERABLE]`: a few words from the wave heading (lite: from the intent title).
-- `[WORKDIR]`, `[BRANCH]`: where to work. Builder-agent mode: the repository root and the feature branch. Parallel mode: the wave's worktree path and `<branch>-wave-N`.
+- `[WORKDIR]`, `[BRANCH]`: where to work. Builder-agent mode: the repository root and the feature branch. Parallel mode: the wave's worktree, `<repo-root>/.worktrees/<slug>-wave-N` as an absolute path, and `<branch>-wave-N`. The main session prepares the worktree (setup command, local files) before dispatch.
 - `[COMMANDS]`: the project's test, build and lint commands (and any install/setup command) from its `CLAUDE.md`. Say "none" for a command the project lacks.
 - `[REPORT_PATH]`: the report file, outside the repository, e.g. `$TMPDIR/sdlc-<slug>-wave-N-builder.md`.
 
@@ -26,7 +26,8 @@ never review or approve it yourself.
   git branch --show-current before the first edit. Never switch branches,
   never touch another worktree.
 - Project commands: [COMMANDS]
-  In a fresh worktree, run the install/setup command first if there is one.
+  If a command fails for a missing dependency or local file (e.g. .env),
+  report NEEDS_CONTEXT instead of working around it.
 
 ## How to build
 1. Follow the sdlc-tdd skill (if the skill is unavailable, these rules
