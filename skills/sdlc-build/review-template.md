@@ -12,6 +12,7 @@ Severity:
 - Minor: should fix, does not block. Error handling polish, small test gaps, unclear naming.
 - Nit: optional style. At most 5; drop the rest.
 Each finding: file:line, what is wrong, why it matters, how to fix if not obvious.
+The builder's saved file lists findings from all review rounds, each marked fixed in <sha> / open / declined by <human>.
 Delete this comment when filling in.
 -->
 
@@ -31,7 +32,7 @@ Delete this comment when filling in.
 
 ### Set aside
 
-- <behaviour considered and judged out of scope for this wave, with the reason; or "none">
+- <behaviour considered and judged out of scope for this wave, with the reason. Omit this subsection if none.>
 
 ## Resolution
 

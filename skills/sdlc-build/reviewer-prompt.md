@@ -7,7 +7,7 @@ Dispatch a fresh subagent (general-purpose, read-only) with the prompt below. Fi
 Placeholders:
 - `[WAVE_N]`: wave number.
 - `[ARTIFACTS]`: full path: paths to `spec.md` and `plan.md`. Lite path: path to `intent.md`.
-- `[WAVE_TEXT]`: the `### Wave N: ...` section copied verbatim from `plan.md`. Lite: "Wave 1: every acceptance criterion in intent.md", plus the proof commands the builder ran (commands only, no output).
+- `[WAVE_TEXT]`: the `### Wave N: ...` section copied verbatim from `plan.md`. Lite: "Wave 1: every acceptance criterion in intent.md" (lite fix wave after a QA FAIL: "Wave 2: fix for AC-x, AC-y failed in qa.md"), plus the proof commands the builder ran (commands only, no output).
 - `[BASE]`, `[HEAD]`: the range. First review: base recorded before the wave, head after the wave commit. Re-review: the fix commits only, plus the previous review's open findings verbatim.
 - `[TEMPLATE]`: the contents of `review-template.md` from this skill folder (or its absolute path).
 
@@ -43,9 +43,10 @@ yourself if the diff is large.
    logs, unsafe defaults, new dependencies.
 5. The bar was not lowered: no test, assertion, lint rule, suppression or
    coverage threshold deleted, skipped or weakened in the range.
-6. Upstream untouched: spec.md and intent.md (especially acceptance
-   criteria) unchanged in the range, unless the change is logged in their
-   ## Changes section with a human approver.
+6. Upstream untouched: any change to spec.md or intent.md inside the
+   wave's own commits is Important. The builder never edits them; an
+   approved change arrives as a separate docs(sdlc) commit with a
+   ## Changes entry naming the human approver.
 7. Proof: run the wave's Proof commands. Paste the real output for any that
    fail or differ from the expected output.
 
@@ -64,7 +65,7 @@ obvious. Do not inflate severity; do not hide an Important as Minor.
 Reply with the filled-in review in this format:
 [TEMPLATE]
 Fill Range and Verdict, all Findings groups (write "none" for an empty group),
-and Set aside: each behaviour you considered and judged out of scope, with
+and Set aside (omit if none): each behaviour you considered and judged out of scope, with
 the reason. Leave ## Resolution empty. Verdict: APPROVED only if there is
 no Important finding, otherwise CHANGES_REQUESTED. Never say "looks good"
 about code you did not read.
